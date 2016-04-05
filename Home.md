@@ -1,0 +1,18 @@
+# Project Story 1
+### By Yuzhong Huang, Wilson Tang, Jay Woo
+
+When we came together as a group, we were mainly interested in working with health care data and, more specifically, people’s electronic health records. Now that hospitals have begun to digitize all of their patients’ information, there are now huge databases that people are trying use to fuel innovative digital healthcare tools. However, due to strict governmental guidelines set by the Health Insurance Portability and Accountability Act (HIPAA), many EHRs are not publically available unless the data is completely anonymized. Though, after much searching online, we eventually discovered a Kaggle competition that neatly fell in line with the goals we set out to accomplish: [https://www.kaggle.com/c/pf2012-diabetes](https://www.kaggle.com/c/pf2012-diabetes).
+
+![enter image description here](https://lh3.googleusercontent.com/-uVPqi_5Xkto/VwMEF2NRdQI/AAAAAAAAAgI/C4sah8uLd0cKRm5lidF0g4ykU0DWkG7nw/s0/image.png "image.png")
+
+We initially set an extremely ambitious goal of creating an all encompassing diagnostic tool but quickly realized that it was out of scope. We decided to pick a single common diagnosis from our dataset and create a machine learning model using neural networks that would be able to identify/predict future patients of that category. First we focused on understanding our dataset:
+
+Each file contains information about each patient’s transcript information (height, weight, BMI, age), diagnoses (heart attack, diabetes, etc.), medications, and more. Since the data originally came from an SQL server, information pertaining to each patient was scattered between several CSV files. Our first step, therefore, was to combine the data in a way that made sense to us and to the model that we intend on building in the future. We did so by looking at each individual and pulling together all of the transcripts and diagnoses that were attached to his/her patient ID.
+
+![enter image description here](https://lh3.googleusercontent.com/-0W_z04KQE34/VwMERjmvCcI/AAAAAAAAAgQ/dPfAPmxlUbEDka-TS3NyN47QQBfMdBx7Q/s0/data_flow.png "data_flow.png")
+
+Next, we focused on how to organize this data into features that we could feed into our network. After looking at the Kaggle competition winner for the diabetes prediction, we decided to also create new features. We focused on utilizing the diagnosis, medication, and background informations found within the EHR data. To extract more optimal features we decided on using both a feature learning neural network and to manually combine/re-code features (similar to a bag of words using diagnosis and features). In addition we began to look into visualizing the feature outputs from our feature learning neural network to better understand the relationships being identified by the network. 
+
+After we decided what to do and how to do with the dataset, we moved on to implementing a feature learning network. We are using an autoencoder for feature learning by using the theano library. The autoencoder is not particularly hard to build, but we spend some time trying to incorporate the model with our dataset. We also tried to denoise the data by setting some features in inputs to be zero, to force the model to learn the relationship between the data instead of the idiosyncrasy of the train data.  
+
+For our next phase we will attempt to get our first iteration of both the feature learning and model built and tested. We hope to then create visualizations of the model as informative tools and improve our model based on what we find. 
